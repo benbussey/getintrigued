@@ -175,16 +175,17 @@ nav.main .btn{padding:12px 22px;font-size:11px}
 
 /* intro: photo-led, kept heading and kicker from the current site */
 .intro{padding:110px 0}
-.intro .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:start}
-.intro .big{grid-column:1 / span 6;margin:0}
-.intro .big img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.intro .text{grid-column:8 / span 5;padding-top:28px}
+.intro .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:center}
+.intro .big{grid-column:1 / span 6;margin:0;position:relative;padding:34px 34px 0 0}
+.intro .big::before{content:"";position:absolute;top:0;right:0;width:64%;height:72%;background:var(--mist)}
+.intro .big::after{content:"";position:absolute;left:18px;bottom:-18px;width:calc(100% - 34px);height:calc(100% - 34px);border:1px solid var(--sage);pointer-events:none}
+.intro .big img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.intro .big figcaption{position:relative;z-index:1;text-align:right;margin-top:30px}
+.intro .text{grid-column:8 / span 5}
 .intro h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(28px,2.6vw,36px);line-height:1.2;color:var(--slate)}
 .intro .kicker{font-family:var(--caps);font-weight:400;font-style:italic;letter-spacing:.06em;text-transform:uppercase;font-size:17px;color:var(--sage);margin:12px 0 26px}
 .intro p{color:#444;margin-bottom:28px;max-width:440px}
-.intro .small{margin:56px 0 0 auto;width:72%}
-.intro .small img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 28%}
-.intro .small figcaption,.intro .big figcaption{font-style:italic;font-size:14px;color:#777;margin-top:10px}
+.intro .big figcaption{font-style:italic;font-size:14px;color:#777;margin-top:10px}
 
 /* terrain */
 .terrain{background:var(--mist);padding:110px 0}
@@ -202,12 +203,12 @@ nav.main .btn{padding:12px 22px;font-size:11px}
 .section-head h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:clamp(28px,2.8vw,38px);color:var(--slate);margin-top:16px;line-height:1.35}
 .section-head p{margin-top:20px;color:#555}
 .days{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.day{padding:34px 24px 38px;border-right:1px solid var(--rule)}
+.day{padding:34px 24px 38px;border-right:1px solid var(--rule);text-align:center;display:flex;flex-direction:column;justify-content:center}
 .day:last-child{border-right:0}
 .day .when{font-family:var(--caps);font-weight:500;font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage)}
 .day h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:23px;line-height:1.25;margin:12px 0 12px;color:var(--slate)}
 .day p{font-size:15px;color:#555;line-height:1.65}
-.weekend .trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;margin-top:70px;align-items:end}
+.weekend .trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;margin-top:70px;align-items:center}
 .weekend .trio figure img{width:100%;object-fit:cover}
 .weekend .trio .a img{aspect-ratio:4/5}
 .weekend .trio .b img{aspect-ratio:3/4}
@@ -403,7 +404,8 @@ footer .legal .wdw{color:var(--sage)}
   .intro{padding:70px 0}
   .intro .grid{grid-template-columns:1fr;gap:34px}
   .intro .big img{aspect-ratio:4/5}
-  .intro .small{display:none}
+  .intro .big{padding:20px 20px 0 0}
+  .intro .big::after{left:12px;bottom:-12px;width:calc(100% - 20px);height:calc(100% - 20px)}
   .sidephoto img{aspect-ratio:4/3}
   .terrain,.weekend,.destinations,.route,.invest,.faq,.inquire{padding:80px 0}
   .days{grid-template-columns:1fr}
@@ -484,15 +486,13 @@ footer .legal .wdw{color:var(--sage)}
   <div class="wrap grid">
     <figure class="big">
       <img src="img/oak-couple.webp" alt="Couple beneath a flower-draped live oak at a Charleston wedding" loading="lazy" width="600" height="900">
+      <figcaption>Florals under a Lowcountry live oak</figcaption>
     </figure>
     <div class="text">
       <h2 id="intro-h">Perfectly Curated</h2>
       <p class="kicker">So your day will be uniquely yours</p>
       <p>One team carries every detail of your wedding weekend, from the venue search to the last dance, so you can be fully present at your own celebration. In Charleston or a château outside Paris, the standard is the same.</p>
       <a class="textlink" href="#destinations">See recent weddings</a>
-      <figure class="small">
-        <img src="img/doorway-couple.webp" alt="Couple sharing a bite of cake outside an arched doorway in Charleston" loading="lazy" width="600" height="900">
-      </figure>
     </div>
   </div>
 </section>
