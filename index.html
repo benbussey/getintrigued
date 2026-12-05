@@ -267,14 +267,19 @@ nav.main .btn{padding:12px 22px;font-size:11px}
 .step .word{font-family:var(--serif);letter-spacing:.01em;font-size:38px;color:var(--sage);line-height:1}
 .step h3{font-family:var(--caps);font-weight:500;text-transform:uppercase;letter-spacing:.13em;font-size:15px;color:var(--slate);margin:20px 0 12px}
 .step p{font-size:16px;color:#555}
-.assure{margin:34px 0 0;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--mist);padding:30px 36px}
-.assure .caps{color:var(--sage-deep);font-size:12px}
+.assure{margin:34px 0 0;display:grid;grid-template-columns:1fr 150px;gap:32px;align-items:center;background:var(--mist);padding:30px 36px}
+.assure .caps{color:var(--sage-deep);font-size:12px;display:block;margin-bottom:10px}
 .assure p{font-size:16px;color:#444}
+.phone{width:150px;aspect-ratio:9/19;border-radius:24px;background:#2f3836;padding:7px;box-shadow:0 14px 30px rgba(0,0,0,.14)}
+.phone .screen{height:100%;border-radius:18px;background:repeating-linear-gradient(135deg,#efe9e1 0 12px,#e9e2d8 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--slate)}
+.phone b{font-family:var(--caps);font-weight:500;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage-deep)}
+.phone em{font-size:12px;line-height:1.45;margin-top:8px}
 .route .cta{margin-top:36px}
 
 /* explanatory paragraph for answer engines */
 .answer{padding:20px 0 120px}
-.agrid{display:grid;grid-template-columns:6fr 5fr;gap:70px;align-items:center}
+.agrid{display:grid;grid-template-columns:5fr 6fr;gap:70px;align-items:center}
+.agrid .aphoto{order:2}
 .aphoto{margin:0}
 .aphoto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .answer h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:clamp(22px,2.2vw,28px);color:var(--slate);line-height:1.4;margin-bottom:24px}
@@ -417,7 +422,10 @@ footer .legal .wdw{color:var(--sage)}
   .terrain figure img,.invest img{aspect-ratio:4/3}
   .step{grid-template-columns:1fr;padding:24px 0}
   .step .word{grid-row:auto}
-  .assure{grid-template-columns:1fr;gap:10px;padding:26px 24px}
+  .assure{grid-template-columns:1fr 110px;gap:18px;padding:24px 20px}
+  .phone{width:110px;border-radius:18px;padding:5px}
+  .phone .screen{border-radius:14px;padding:8px}
+  .phone em{font-size:10.5px}
   .press img{height:34px}
   form{grid-template-columns:1fr}
   .reviews .wrap{padding:90px 22px}
@@ -641,8 +649,13 @@ footer .legal .wdw{color:var(--sage)}
         </div>
       </div>
       <div class="assure">
-        <span class="caps">Your planning portal</span>
-        <p>A private online portal with checklist, budget, timeline, design studio, guest list and vendor contacts, updated in real time and on your phone. Planning from New York or London feels as close as planning from King Street.</p>
+        <div>
+          <span class="caps">Your planning portal</span>
+          <p>A private online portal with checklist, budget, timeline, design studio, guest list and vendor contacts, updated in real time and on your phone. Planning from New York or London feels as close as planning from King Street.</p>
+        </div>
+        <div class="phone" role="img" aria-label="Photo needed: mobile screenshot of the client planning portal">
+          <div class="screen"><b>Screenshot needed</b><em>Aisle Planner client portal on a phone: timeline or checklist view</em></div>
+        </div>
       </div>
       <div class="cta"><a class="btn" href="#inquire">Begin Your Inquiry</a></div>
     </div>
