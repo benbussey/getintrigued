@@ -182,6 +182,18 @@ nav.main .btn{padding:12px 22px;font-size:11px}
 .pi span{display:block;font-size:14px;font-style:italic;color:#777;margin-top:3px}
 @media (max-width:760px){.pb{grid-template-columns:1fr}.pi{justify-content:flex-start;padding:18px 4px}.pi+.pi{border-left:0;border-top:1px solid var(--rule)}}
 
+/* framed photo treatment, as on the Perfectly Curated photo */
+.framed{position:relative;padding:34px 34px 0 0}
+.framed::before{content:"";position:absolute;top:0;right:0;width:64%;height:72%;background:var(--mist)}
+.framed::after{content:"";position:absolute;left:18px;bottom:-18px;width:calc(100% - 34px);height:calc(100% - 34px);border:1px solid var(--sage);pointer-events:none}
+.framed.flip{padding:34px 0 0 34px}
+.framed.flip::before{right:auto;left:0}
+.framed.flip::after{left:auto;right:18px}
+.framed img{position:relative;z-index:1}
+.terrain .framed::before{background:#fff}
+.terrain .framed figcaption{z-index:2}
+@media (max-width:760px){.terrain .framed figcaption{position:relative;left:auto;bottom:auto;max-width:none;margin-top:28px;padding:0;background:none;box-shadow:none;font-size:14px}.framed{padding:20px 20px 0 0}.framed.flip{padding:20px 0 0 20px}.framed::after{left:12px;bottom:-12px;width:calc(100% - 20px);height:calc(100% - 20px)}.framed.flip::after{left:auto;right:12px}}
+
 /* intro: photo-led, kept heading and kicker from the current site */
 .intro{padding:110px 0}
 .intro .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:center}
@@ -395,7 +407,7 @@ footer .legal .wdw{color:var(--sage)}
   .day:last-child{grid-column:1/-1}
   .story .grid{grid-template-columns:1fr}
   .rgrid{grid-template-columns:1fr;gap:44px}
-  .rphoto{position:static}
+  .rphoto{position:relative;top:auto}
   .rphoto img{aspect-ratio:4/3}
   .agrid{grid-template-columns:1fr!important;gap:36px!important}
   .story .copy{padding:80px 32px}
@@ -537,7 +549,7 @@ footer .legal .wdw{color:var(--sage)}
       <p>Most couples planning at this level are running companies or careers of their own. You want to make the decisions that matter, see the design come together and leave the logistics to people who have done it many times over.</p>
       <p class="note">Our advice is simple: bring your planner in before you sign a venue. The right venue shapes the guest experience and the budget more than any other choice you will make.</p>
     </div>
-    <figure>
+    <figure class="framed flip">
       <img src="img/paris-table.webp" alt="Long reception table beneath the stone arches and staircase of Château Bouffémont outside Paris" loading="lazy" width="1067" height="1600">
       <figcaption>Château Bouffémont, outside Paris. Venue found, designed and produced by Intrigue.</figcaption>
     </figure>
@@ -649,7 +661,7 @@ footer .legal .wdw{color:var(--sage)}
 <!-- The Route -->
 <section class="route" id="process" aria-labelledby="route-h">
   <div class="wrap rgrid">
-    <figure class="rphoto"><img src="img/route-tent.webp" alt="Clear-top tent with a suspended floral installation over the dance floor" loading="lazy" width="1000" height="1500"></figure>
+    <figure class="rphoto framed"><img src="img/route-tent.webp" alt="Clear-top tent with a suspended floral installation over the dance floor" loading="lazy" width="1000" height="1500"></figure>
     <div>
       <span class="caps" style="color:var(--sage)">How we work</span>
       <h2 id="route-h" class="rh">From first conversation to final farewell</h2>
@@ -723,7 +735,7 @@ footer .legal .wdw{color:var(--sage)}
 <!-- Investment -->
 <section class="invest" id="investment" aria-labelledby="inv-h">
   <div class="wrap grid">
-    <figure><img src="img/vizcaya-ceremony.webp" alt="Ceremony aisle lined with white florals beneath the oaks at Vizcaya" loading="lazy"></figure>
+    <figure class="framed"><img src="img/vizcaya-ceremony.webp" alt="Ceremony aisle lined with white florals beneath the oaks at Vizcaya" loading="lazy"></figure>
     <div>
       <span class="caps" style="color:var(--sage)">Investment</span>
       <h2 id="inv-h">What a wedding weekend with Intrigue costs</h2>
@@ -785,7 +797,7 @@ footer .legal .wdw{color:var(--sage)}
         <div><a href="mailto:events@get-intrigued.com">events@get-intrigued.com</a></div>
         <div style="color:#666;font-size:15px">635 East Bay Street, Suite D, Charleston, SC 29403</div>
       </div>
-      <figure class="sidephoto"><img src="img/inquire-bride.webp" alt="Bride holding orange orchids on a terrace above the sea" loading="lazy" width="1100" height="1500"></figure>
+      <figure class="sidephoto framed"><img src="img/inquire-bride.webp" alt="Bride holding orange orchids on a terrace above the sea" loading="lazy" width="1100" height="1500"></figure>
     </div>
     <form onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Thank you. We will be in touch.';">
       <div><label for="f1">First name *</label><input id="f1" required autocomplete="given-name"></div>
