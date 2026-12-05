@@ -160,17 +160,27 @@ nav.main .btn{padding:12px 22px;font-size:11px}
 .menu-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;font-family:var(--caps);font-weight:500;letter-spacing:.2em;font-size:13px;padding:10px 14px;text-transform:uppercase}
 
 /* hero: one full-bleed photo, logo and line centered as on the live site */
-.hero{position:relative;min-height:76vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#2a2622 url(img/hero-candlelight.webp) center 40%/cover no-repeat;overflow:hidden}
+.hero{position:relative;min-height:84vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#2a2622 url(img/hero-candlelight.webp) center 40%/cover no-repeat;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(40,48,46,.3) 0%,rgba(40,48,46,0) 22%,rgba(40,48,46,0) 75%,rgba(40,48,46,.25) 100%)}
 .hero .inner{text-shadow:0 1px 18px rgba(0,0,0,.25)}
-.hero .inner{position:relative;z-index:2;max-width:900px;padding:130px 28px 80px}
-.hero .logo{width:340px;margin:0 auto;filter:drop-shadow(0 1px 3px rgba(15,20,19,.85)) drop-shadow(0 0 14px rgba(15,20,19,.7)) drop-shadow(0 0 34px rgba(15,20,19,.55))}
-.lead{background:var(--mist);text-align:center;padding:56px 0 52px}
-.lead h1{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:clamp(28px,3vw,42px);line-height:1.2;color:var(--slate);max-width:860px;margin:0 auto}
-.lead .ctas{margin-top:30px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.lead .proof{margin-top:28px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-family:var(--caps);font-weight:500;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage-deep)}
-.lead .proof span+span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sage);margin-right:30px;vertical-align:middle}
+.hero h1,.hero .proof{text-shadow:0 1px 3px rgba(15,20,19,.85),0 0 14px rgba(15,20,19,.7),0 0 34px rgba(15,20,19,.5)}
+.hero .inner{position:relative;z-index:2;max-width:900px;padding:150px 28px 90px}
+.hero .logo{width:300px;margin:0 auto 34px;filter:drop-shadow(0 1px 3px rgba(15,20,19,.85)) drop-shadow(0 0 14px rgba(15,20,19,.7)) drop-shadow(0 0 34px rgba(15,20,19,.55))}
+.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:.01em;font-size:clamp(30px,3.4vw,46px);line-height:1.2}
+.hero .sub{font-family:var(--body);font-style:italic;font-size:clamp(17px,1.6vw,20px);margin:22px auto 0;max-width:640px;opacity:.95}
+.hero .ctas{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero .proof{margin-top:38px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-family:var(--caps);font-weight:500;font-size:13px;letter-spacing:.13em;text-transform:uppercase;opacity:.92}
+.hero .proof span+span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sage);margin-right:30px;vertical-align:middle}
 .hero .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;width:42px;height:42px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:18px}
+
+.proofbar{background:#fff;border-bottom:1px solid var(--rule)}
+.pb{display:grid;grid-template-columns:repeat(3,1fr)}
+.pi{display:flex;align-items:center;justify-content:center;gap:16px;padding:30px 20px}
+.pi+.pi{border-left:1px solid var(--rule)}
+.pi svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--sage);stroke-width:1.2;stroke-linejoin:round}
+.pi strong{display:block;font-family:var(--caps);font-weight:500;font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--slate)}
+.pi span{display:block;font-size:14px;font-style:italic;color:#777;margin-top:3px}
+@media (max-width:760px){.pb{grid-template-columns:1fr}.pi{justify-content:flex-start;padding:18px 4px}.pi+.pi{border-left:0;border-top:1px solid var(--rule)}}
 
 /* intro: photo-led, kept heading and kicker from the current site */
 .intro{padding:110px 0}
@@ -400,12 +410,12 @@ footer .legal .wdw{color:var(--sage)}
   .topbar .left a:nth-child(2){display:none}
   nav.main .wrap{height:70px}
   nav.main .btn{display:none}
-  .hero{min-height:62svh}
-  .hero .logo{width:240px}
-  .hero .inner{padding:110px 22px 70px}
-  .lead{padding:42px 0 40px}
-  .lead .proof{flex-direction:column;gap:8px;font-size:11px}
-  .lead .proof span+span::before{display:none}
+  .hero{min-height:100svh}
+  .hero .logo{width:220px;margin-bottom:26px}
+  .hero .inner{padding:130px 22px 100px}
+  .hero .proof{gap:10px 18px;font-size:10px}
+  .hero .proof{flex-direction:column;gap:8px}
+  .hero .proof span+span::before{display:none}
   .intro{padding:70px 0}
   .intro .grid{grid-template-columns:1fr;gap:34px}
   .intro .big img{aspect-ratio:4/5}
@@ -474,20 +484,27 @@ footer .legal .wdw{color:var(--sage)}
 <header class="hero" id="top">
   <div class="inner">
     <img class="logo" src="img/logo-white.svg" alt="Intrigue Design &amp; Events">
-  </div>
-  <a class="down" href="#lead" aria-label="Scroll to content">&#8595;</a>
-</header>
-
-<section class="lead" id="lead" aria-label="Introduction">
-  <div class="wrap">
     <h1>Luxury destination wedding planning and design, from Charleston to Paris</h1>
     <div class="ctas">
       <a class="btn" href="#inquire">Begin Your Inquiry</a>
     </div>
-    <div class="proof" aria-label="At a glance">
-      <span>5.0 on WeddingWire, 35 reviews</span>
-      <span>Planning since 2008</span>
-      <span>U.S. &amp; International</span>
+  </div>
+  <a class="down" href="#main" aria-label="Scroll to content">&#8595;</a>
+</header>
+
+<section class="proofbar" aria-label="At a glance">
+  <div class="wrap pb">
+    <div class="pi">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5l3.4 7.1 7.8 1-5.7 5.4 1.4 7.7L16 22l-6.9 3.7 1.4-7.7-5.7-5.4 7.8-1z"/></svg>
+      <div><strong>5.0 on WeddingWire</strong><span>35 reviews from Intrigue couples</span></div>
+    </div>
+    <div class="pi">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="18" r="7.5"/><circle cx="19.5" cy="18" r="7.5"/><path d="M14 6.5l2-2.5 2 2.5-2 2z"/></svg>
+      <div><strong>Planning since 2008</strong><span>One dedicated team, start to finish</span></div>
+    </div>
+    <div class="pi">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5"/><ellipse cx="16" cy="16" rx="5" ry="11.5"/><path d="M4.5 16h23M6.5 10h19M6.5 22h19"/></svg>
+      <div><strong>U.S. &amp; International</strong><span>Charleston, Paris, the Caribbean and beyond</span></div>
     </div>
   </div>
 </section>
@@ -825,7 +842,7 @@ footer .legal .wdw{color:var(--sage)}
 
 <script>
 (function(){
-  var bar=document.querySelector('.mbar'),cta=document.querySelector('.lead .ctas'),form=document.getElementById('inquire');
+  var bar=document.querySelector('.mbar'),cta=document.querySelector('.hero .ctas'),form=document.getElementById('inquire');
   if(!bar||!('IntersectionObserver' in window)){if(bar)bar.classList.add('show');return;}
   var heroVis=true,formVis=false;
   function set(){bar.classList.toggle('show',!heroVis&&!formVis);}
